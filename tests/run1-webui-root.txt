@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<!-- LICENSE covers this Open WebUI branding surface, including name, logo,
+		visual, textual, symbolic identifiers, metadata, and surrounding UI.
+		Do not alter, remove, obscure, or replace it except as LICENSE permits:
+		https://docs.openwebui.com/license. -->
+		<link rel="icon" type="image/png" href="/static/favicon.png" crossorigin="use-credentials" />
+		<link
+			rel="icon"
+			type="image/png"
+			href="/static/favicon-96x96.png"
+			sizes="96x96"
+			crossorigin="use-credentials"
+		/>
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="/static/favicon.svg"
+			crossorigin="use-credentials"
+		/>
+		<link rel="shortcut icon" href="/static/favicon.ico" crossorigin="use-credentials" />
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="/static/apple-touch-icon.png"
+			crossorigin="use-credentials"
+		/>
+		<link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+		/>
+		<meta name="theme-color" content="#121212" />
+		<meta name="robots" content="noindex,nofollow" />
+
+		<script src="/static/loader.js" defer crossorigin="use-credentials"></script>
+		<link rel="stylesheet" href="/static/custom.css" crossorigin="use-credentials" />
+
+		<script>
+			function resizeIframe(obj) {
+				obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
+			}
+		</script>
+
+		<script>
+			// On page load or when changing themes, best to add inline in `head` to avoid FOUC
+			(() => {
+				document.documentElement.classList.toggle(
+					'native-scrollbars',
+					/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+						// iPadOS can report a desktop Mac user agent.
+						(/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+				);
+
+				const metaThemeColorTag = document.querySelector('meta[name="theme-color"]');
+				const prefersDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+				// The Her theme was removed.
+				if (!localStorage?.theme || localStorage.theme === 'her') {
+					localStorage.theme = 'system';
+				}
+
+				// OLED Dark is now the dark theme with a black background colour.
+				if (localStorage.theme === 'oled-dark') {
+					localStorage.theme = 'dark';
+					try {
+						const colors = JSON.parse(localStorage.themeColors ?? '{}');
+						colors.dark ??= { bg: '#000000', fg: '#ffffff' };
+						localStorage.themeColors = JSON.stringify(colors);
+					} catch {}
+				}
+
+				if (localStorage.theme === 'system') {
+					document.documentElement.classList.add(prefersDarkTheme ? 'dark' : 'light');
+					metaThemeColorTag.setAttribute('content', prefersDarkTheme ? '#121212' : '#ffffff');
+				} else if (localStorage.theme === 'light') {
+					document.documentElement.classList.add('light');
+					metaThemeColorTag.setAttribute('content', '#ffffff');
+				} else {
+					document.documentElement.classList.add('dark');
+					metaThemeColorTag.setAttribute('content', '#121212');
+				}
+
+				// User theme colours; keep in sync with applyThemeColors in $lib/utils/theme.
+				const applyThemeColors = () => {
+					const root = document.documentElement;
+					let colors;
+					try {
+						colors = JSON.parse(localStorage.themeColors ?? '{}')[
+							root.classList.contains('dark') ? 'dark' : 'light'
+						];
+					} catch {}
+					if (colors) {
+						root.style.setProperty('--app-bg', colors.bg);
+						root.style.setProperty('--app-fg', colors.fg);
+						metaThemeColorTag.setAttribute('content', colors.bg);
+					} else {
+						root.style.removeProperty('--app-bg');
+						root.style.removeProperty('--app-fg');
+					}
+				};
+				applyThemeColors();
+
+				// LICENSE covers these Open WebUI splash logo assets.
+				// Do not alter, remove, obscure, or replace them except as LICENSE permits:
+				// https://docs.openwebui.com/license.
+				const preloadHref = document.documentElement.classList.contains('dark')
+					? '/static/splash-dark.png'
+					: '/static/splash.png';
+				const preload = document.createElement('link');
+				preload.rel = 'preload';
+				preload.as = 'image';
+				preload.href = preloadHref;
+				preload.setAttribute('fetchpriority', 'high');
+				document.head.appendChild(preload);
+
+				window.matchMedia('(prefers-color-scheme: dark)').addListener((e) => {
+					if (localStorage.theme === 'system') {
+						if (e.matches) {
+							document.documentElement.classList.add('dark');
+							document.documentElement.classList.remove('light');
+							metaThemeColorTag.setAttribute('content', '#121212');
+						} else {
+							document.documentElement.classList.add('light');
+							document.documentElement.classList.remove('dark');
+							metaThemeColorTag.setAttribute('content', '#ffffff');
+						}
+						applyThemeColors();
+					}
+				});
+				const isDarkMode = document.documentElement.classList.contains('dark');
+
+				const logo = document.createElement('img');
+				logo.id = 'logo';
+				logo.style =
+					'position: absolute; width: auto; height: 6rem; top: 44%; left: 50%; transform: translateX(-50%); display:block;';
+				logo.loading = 'eager';
+				logo.fetchPriority = 'high';
+				// LICENSE covers this Open WebUI splash logo.
+				// Do not alter, remove, obscure, or replace it except as LICENSE permits:
+				// https://docs.openwebui.com/license.
+				logo.src = isDarkMode ? '/static/splash-dark.png' : '/static/splash.png';
+				logo.alt = '';
+
+				document.addEventListener('DOMContentLoaded', function () {
+					const splash = document.getElementById('splash-screen');
+					if (splash) splash.prepend(logo);
+				});
+			})();
+		</script>
+
+		<title>Open WebUI</title>
+
+		<link href="/_app/immutable/entry/start.CQF9tbyv.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/MDpktqBD.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BjeTlEyW.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Bt9_qWHF.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/OA8UcISh.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Cy-V2R69.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.DQlrXSY_.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CmsKOCeN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BwLj-AAh.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/rDX52ZP2.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BNQjGxTM.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B7ivpqGz.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Dlgy4C0g.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/tdGY-YOP.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DlEs86pB.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.BM4Z4JOh.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DHzojk6b.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/D1EvaJOA.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B9qoj48N.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/1h6bmwWN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CXMpzRMI.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Igns2-6a.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BpHrmmRb.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/lA09udId.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CASVdThc.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DsWVLZiA.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Bslh965M.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CUSJMJo2.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DF2hDX8S.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CwseTUUy.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CR6NJsxF.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BnXMV9MQ.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/6B5A_vhX.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CdEA5IGF.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/cLyaUceb.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CcttcvlW.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DdfGVOSx.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BGAO9Q38.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C5ofRxrI.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B5RtKcel.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CHx8r_br.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C4fAcGtX.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/MHdHbeO5.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DCxsY5-W.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DoGNhJW5.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/a8gB0RAO.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/oYYaO1rc.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CdX6Gnn_.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DPgTG0QL.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DBLrNqKr.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DTmGSH4V.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CSLj4qtT.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DHlosxp7.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Cl5PnNO_.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/SYmKJpIj.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Cd362ZSS.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B2185GOa.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BT28bLwl.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/QjJsDpFa.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DzHCWzjE.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/GMBGYiE9.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CjPV5NAE.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CP1oLKzq.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Ch44dKUG.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BQJpn2cy.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BPNFx8r3.js" rel="modulepreload">
+		
+		<link href="/_app/immutable/assets/Toaster.BWY6fThA.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/DropdownMenu.CSlFhZkq.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/Spinner.DvdEdEcw.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/structuredOutput.wmaZB_GN.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.B1JWnHpM.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/ConfirmDialog.DaQE45yT.css" rel="stylesheet">
+	</head>
+
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">
+			<script>
+				{
+					__sveltekit_64i1kg = {
+						base: ""
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/_app/immutable/entry/start.CQF9tbyv.js"),
+						import("/_app/immutable/entry/app.DQlrXSY_.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+
+		<div
+			id="splash-screen"
+			style="position: fixed; z-index: 100; top: 0; left: 0; width: 100%; height: 100%"
+		>
+			<style type="text/css" nonce="">
+				html {
+					overflow-y: scroll !important;
+				}
+			</style>
+
+			<!-- <span style="position: absolute; bottom: 32px; left: 50%; margin: -36px 0 0 -36px">
+				Footer content
+			</span> -->
+		</div>
+	</body>
+
+	<style type="text/css" nonce="">
+		html {
+			overflow-y: hidden !important;
+			overscroll-behavior-y: none;
+		}
+
+		#splash-screen {
+			background: #fff;
+		}
+
+		html.dark #splash-screen {
+			background: #000;
+		}
+	</style>
+</html>

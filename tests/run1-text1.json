@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Sunlight looks white but contains all colors of the spectrum. As it enters Earth's atmosphere, it collides with tiny nitrogen and oxygen molecules. This causes **Rayleigh scattering**, where light is redirected in all directions — and the effect is far stronger for short wavelengths, scaling roughly as 1/λ⁴.\n\nBlue light has a shorter wavelength than red, so it scatters about ten times more efficiently. That scattered blue light reaches your eyes from every direction in the sky, making it appear blue rather than showing you the sun's direct beam.\n\nViolet scatters even more, but the sun emits less of it and human eyes are far less sensitive to violet, so we perceive blue instead.\n\nAt sunset, sunlight travels a much longer atmospheric path; blue is scattered away entirely, leaving the reds and oranges.",
+        "reasoning_content": "The user wants ~120 words on why the sky is blue. Straightforward explanation: Rayleigh scattering, shorter wavelengths scatter more (~1/λ⁴), nitrogen/oxygen molecules scatter blue light more than red, making the sky appear blue from all directions. Also mention why not violet (eye sensitivity, solar spectrum). Sunsets red because longer path.\n\nWrite ~120 words."
+      }
+    }
+  ],
+  "created": 1798524546,
+  "model": "qwen4-35b-a3b-abliterated",
+  "system_fingerprint": "b13728-3aac6b710",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 251,
+    "prompt_tokens": 37,
+    "total_tokens": 288,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-EbRyn4NrpNBc3qRbPUFlq5kUwSpAgux5",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 37,
+    "prompt_ms": 478.996,
+    "prompt_per_token_ms": 12.945837837837837,
+    "prompt_per_second": 77.24490392404113,
+    "predicted_n": 251,
+    "predicted_ms": 3022.847,
+    "predicted_per_token_ms": 12.091388,
+    "predicted_per_second": 82.70349111284825
+  }
+}

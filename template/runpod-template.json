@@ -1,0 +1,48 @@
+{
+  "name": "Qwen4-35B-A3B Abliterated Chat (llama.cpp + Open WebUI)",
+  "imageName": "ghcr.io/prilojject/runpod-qwen4-abliterated-webui:latest",
+  "isPublic": true,
+  "isServerless": false,
+  "containerDiskInGb": 30,
+  "volumeInGb": 50,
+  "volumeMountPath": "/workspace",
+  "ports": "8080/http,8000/http,22/tcp",
+  "dockerArgs": "",
+  "env": [
+    {
+      "key": "MODEL_REPO",
+      "value": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF"
+    },
+    {
+      "key": "MODEL_REVISION",
+      "value": "main"
+    },
+    {
+      "key": "MODEL_INCLUDE",
+      "value": "UD-Q3_K_XL/*.gguf"
+    },
+    {
+      "key": "MMPROJ_FILE",
+      "value": "mmproj-BF16.gguf"
+    },
+    {
+      "key": "CTX_SIZE",
+      "value": "65536"
+    },
+    {
+      "key": "PARALLEL",
+      "value": "1"
+    },
+    {
+      "key": "REASONING_EFFORT",
+      "value": ""
+    },
+    {
+      "key": "LLAMA_API_KEY",
+      "value": ""
+    }
+  ],
+  "readme": "# Qwen4-35B-A3B Abliterated Chat \u2014 llama.cpp + Open WebUI (RunPod Pod template)\n\n**[\u25b6 Deploy on RunPod](https://console.runpod.io/deploy?template=kotbwca0y5)** \u00b7 template `kotbwca0y5` \u00b7 public Pod template\n\nZero-config private vision + chat: deploy the template, wait for the model to download, open the chat and attach images. Nothing to configure, no Hugging Face token needed.\n\n## What you get\n\n- **A private chat in the browser that understands images.** Open WebUI is pre-wired to Qwen4-35B-A3B Abliterated with its vision projector; sign up (the first account becomes admin), attach an image and ask about it.\n- **An OpenAI-compatible API** on port 8000 (`/v1/chat/completions`, text and `image_url` parts, base64 data URLs supported).\n- **64k context**, one chat slot, main model layers on the GPU, KV cache quantized to `q8_0`, flash attention.\n- **Measured on 1x RTX PRO 4000 Blackwell 24 GB (SECURE, 2026-12-29):** first boot (image pull + ~31.8 GB download + load) reached llama-server `/health` 200 about **1 min 57 s** after pod rental; Open WebUI answered HTTP 200 about **2 min 7 s** after rental. Text generation **~82.7 tok/s** (251-token answer, `reasoning_effort: low`). Vision test: a 512\u00d7512 image with a red circle on white and the blue text \"HELLO 42\" was described correctly (solid red circle, white background, \"HELLO 42\" in bold blue).\n- Needs one **24 GB GPU** (RTX 3090, RTX 4090, RTX A5000, L4, RTX PRO 4000 Blackwell) or bigger. Use at least 16 GB of system RAM.\n\n- **Model:** [SC117/Qwen4-35B-A3B-abliterated-UD-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF), an abliterated (lower-refusal) build of Qwen4-35B-A3B, a mixture-of-experts model. Apache 2.0.\n  - `UD-Q3_K_XL/Qwen4-35B-A3B-abliterated-UD-Q3_K_XL-00001-of-00002.gguf`: 19.36 GB, main model.\n  - `UD-Q3_K_XL/Qwen4-35B-A3B-abliterated-UD-Q3_K_XL-00002-of-00002.gguf`: 11.52 GB, required per-layer embedding (PLE) table, read from disk on demand (`--lazy-mode auto`).\n  - `mmproj-BF16.gguf`: 0.90 GB, vision projector.\n  - Total download: about 31.8 GB. The separate P3 LoRA is not used because these weights are already abliterated.\n- **Inference:** [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` b13728 (CUDA; architecture `qwen4exp`), `--jinja` with the chat template embedded in the GGUF.\n- **UI:** [Open WebUI](https://github.com/open-webui/open-webui) 0.14.0, named **Qwen4-35B-A3B Abliterated Chat**, pre-wired to the local model.\n- **Image:** `ghcr.io/prilojject/runpod-qwen4-abliterated-webui:latest` (built by GitHub Actions from this repo).\n\n## Quick start on RunPod\n\n**Deploy:** https://console.runpod.io/deploy?template=kotbwca0y5\n\n1. Deploy the template on a **24 GB GPU** or bigger.\n2. Open **Connect \u2192 HTTP 8080**. The chat UI loads within a few minutes; the model appears in the model list after the first-boot download (~31.8 GB) and load. Restarts reuse the files in `/workspace`.\n3. The first account you create becomes the **admin**. Sign up right away \u2014 later sign-ups need admin approval.\n\nOpenAI-compatible API: **HTTP 8000**, `https://<POD_ID>-8000.proxy.runpod.net/v1`, model name `qwen4-35b-a3b-abliterated`. Set `LLAMA_API_KEY` to protect it.\n\n```bash\ncurl https://<POD_ID>-8000.proxy.runpod.net/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"model\":\"qwen4-35b-a3b-abliterated\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello!\"}],\"reasoning_effort\":\"low\"}'\n```\n\nImage input (OpenAI format):\n\n```bash\nB64=$(base64 -w0 photo.jpg)\ncurl https://<POD_ID>-8000.proxy.runpod.net/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d \"{\\\"model\\\":\\\"qwen4-35b-a3b-abliterated\\\",\\\"reasoning_effort\\\":\\\"low\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"What is in this image?\\\"},{\\\"type\\\":\\\"image_url\\\",\\\"image_url\\\":{\\\"url\\\":\\\"data:image/jpeg;base64,$B64\\\"}}]}]}\"\n```\n\nProgress and logs: `/workspace/logs/status.txt`, `download.log`, `llama-server.log`, `open-webui.log` (web terminal or SSH).\n\n## Environment variables\n\n| Variable | Default | Meaning |\n|---|---|---|\n| `MODEL_REPO` | `SC117/Qwen4-35B-A3B-abliterated-UD-GGUF` | Any Hugging Face GGUF repo of this model |\n| `MODEL_REVISION` | `main` | Branch / tag / commit |\n| `MODEL_INCLUDE` | `UD-Q3_K_XL/*.gguf` | Path or glob of the GGUF files. Other tiers: `UD-IQ3_S/*.gguf` (smaller), `UD-IQ4_XS/*.gguf` (larger, 20.52 GB main shard), `UD-Q4_K_M/*.gguf` (48 GB GPU recommended) |\n| `MODEL_FILE` | empty | Exact file path inside the repo (or glob); overrides `MODEL_INCLUDE` when set |\n| `MMPROJ_FILE` | `mmproj-BF16.gguf` | Vision projector from the same repo; empty = text-only |\n| `IMAGE_MAX_TOKENS` | `4096` | Max visual tokens per image (`--image-max-tokens`) |\n| `CTX_SIZE` | `65536` | Context per chat slot |\n| `PARALLEL` | `1` | Concurrent requests (slots) |\n| `GPU_LAYERS` | `999` | Layers offloaded to the GPU (`-ngl`) |\n| `CACHE_TYPE_K` / `CACHE_TYPE_V` | `q8_0` / `q8_0` | KV cache type (`f16` for full precision) |\n| `LAZY_MODE` | `auto` | On-demand reading of the large per-layer embedding table |\n| `REASONING_EFFORT` | empty | `off`, `low`, `high` or `xhigh`; empty = model default (`high`). Override per request with `reasoning_effort` |\n| `SAMPLING_ARGS` | `--temp 0.7 --top-k 20 --top-p 0.9 --min-p 0` | Default sampling |\n| `CHAT_TEMPLATE_FILE` | empty | Optional external chat template; empty = template embedded in the GGUF |\n| `LLAMA_API_KEY` | empty | Bearer key for port 8000 (Open WebUI is wired automatically) |\n| `LLAMA_EXTRA_ARGS` | empty | Extra `llama-server` flags |\n| `HF_TOKEN` | empty | Only needed for gated/private repos |\n| `WEBUI_AUTH` | Open WebUI default (on) | `False` = single-user mode without login (only for private use!) |\n\n## Notes\n\n- Reasoning model: it thinks before answering; the reasoning is returned separately (`reasoning_content`). Use `low` or `off` for faster replies.\n- Uncensored model: you are responsible for how you use it and for complying with laws and the RunPod terms of service.\n- Storage: put `/workspace` on the pod volume (template default 50 GB) so the model is downloaded only once.\n- Build: `.github/workflows/build.yml` builds the image on GitHub Actions (no GPU needed).\n\nLicense: MIT (this repo). Model and software keep their own licenses (model: Apache 2.0).\n\nSource and issues: https://github.com/prilojject/runpod-qwen4-abliterated-webui\n",
+  "category": "NVIDIA",
+  "id": "kotbwca0y5"
+}

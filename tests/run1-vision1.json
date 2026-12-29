@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The image contains a solid red circle (a filled disc) centered in the frame. The background is white (a very light, near‑white color). Below the circle, the text \"HELLO 42\" is written in bold blue capital letters and numbers.\n\n- Shape: circle\n- Drawn color: red\n- Background color: white\n- Text: \"HELLO 42\"",
+        "reasoning_content": "The user wants a description of four elements: shape, color of the drawn shape, background color, and text. Looking at the image: there's a red circle (filled disc) centered, on a white/very light background, with blue text \"HELLO 42\" below. I'll state each clearly and concisely. No ambiguity here—shape is circle, color red, background white, text \"HELLO 42\". I'll provide a direct answer."
+      }
+    }
+  ],
+  "created": 1798524549,
+  "model": "qwen4-35b-a3b-abliterated",
+  "system_fingerprint": "b13728-3aac6b710",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 183,
+    "prompt_tokens": 303,
+    "total_tokens": 486,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    }
+  },
+  "id": "chatcmpl-ufrFS9qROIJyXS11NQj1zx6T2img58SV",
+  "timings": {
+    "cache_n": 13,
+    "prompt_n": 290,
+    "prompt_ms": 384.478,
+    "prompt_per_token_ms": 1.3257862068965518,
+    "prompt_per_second": 754.2694250386238,
+    "predicted_n": 183,
+    "predicted_ms": 2156.578,
+    "predicted_per_token_ms": 11.84932967032967,
+    "predicted_per_second": 84.3929595869011
+  }
+}

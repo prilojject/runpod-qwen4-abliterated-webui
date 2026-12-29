@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B Abliterated Chat — llama.cpp + Open WebUI (RunPod Pod template)
 
+**[▶ Deploy on RunPod](https://console.runpod.io/deploy?template=kotbwca0y5)** · template `kotbwca0y5` · public Pod template
+
 Zero-config private vision + chat: deploy the template, wait for the model to download, open the chat and attach images. Nothing to configure, no Hugging Face token needed.
 
 ## What you get
@@ -7,6 +9,7 @@ Zero-config private vision + chat: deploy the template, wait for the model to do
 - **A private chat in the browser that understands images.** Open WebUI is pre-wired to Qwen4-35B-A3B Abliterated with its vision projector; sign up (the first account becomes admin), attach an image and ask about it.
 - **An OpenAI-compatible API** on port 8000 (`/v1/chat/completions`, text and `image_url` parts, base64 data URLs supported).
 - **64k context**, one chat slot, main model layers on the GPU, KV cache quantized to `q8_0`, flash attention.
+- **Measured on 1x RTX PRO 4000 Blackwell 24 GB (SECURE, 2026-12-29):** first boot (image pull + ~31.8 GB download + load) reached llama-server `/health` 200 about **1 min 57 s** after pod rental; Open WebUI answered HTTP 200 about **2 min 7 s** after rental. Text generation **~82.7 tok/s** (251-token answer, `reasoning_effort: low`). Vision test: a 512×512 image with a red circle on white and the blue text "HELLO 42" was described correctly (solid red circle, white background, "HELLO 42" in bold blue).
 - Needs one **24 GB GPU** (RTX 3090, RTX 4090, RTX A5000, L4, RTX PRO 4000 Blackwell) or bigger. Use at least 16 GB of system RAM.
 
 - **Model:** [SC117/Qwen4-35B-A3B-abliterated-UD-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF), an abliterated (lower-refusal) build of Qwen4-35B-A3B, a mixture-of-experts model. Apache 2.0.
@@ -19,6 +22,8 @@ Zero-config private vision + chat: deploy the template, wait for the model to do
 - **Image:** `ghcr.io/prilojject/runpod-qwen4-abliterated-webui:latest` (built by GitHub Actions from this repo).
 
 ## Quick start on RunPod
+
+**Deploy:** https://console.runpod.io/deploy?template=kotbwca0y5
 
 1. Deploy the template on a **24 GB GPU** or bigger.
 2. Open **Connect → HTTP 8080**. The chat UI loads within a few minutes; the model appears in the model list after the first-boot download (~31.8 GB) and load. Restarts reuse the files in `/workspace`.
