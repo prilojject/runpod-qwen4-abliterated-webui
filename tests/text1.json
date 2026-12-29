@@ -1,0 +1,1 @@
+{"model":"qwen4-35b-a3b-abliterated","messages":[{"role":"user","content":"Explain in about 120 words why the sky is blue."}],"max_tokens":1024,"reasoning_effort":"low","stream":false}
