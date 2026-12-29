@@ -1,5 +1,6 @@
 # Zero-config vision + chat pod: llama.cpp (CUDA) + Open WebUI + Qwen4-35B-A3B Abliterated GGUF + vision projector
 # server-cuda-b13728 supports LLM_ARCH "qwen4exp", tokenizer "qwen4" and projector "qwen3vl_merger".
+ARG LLAMA_TAG=server-cuda-b13728
 FROM ghcr.io/astral-sh/uv:latest AS uv
 FROM ghcr.io/ggml-org/llama.cpp:${LLAMA_TAG}
 
